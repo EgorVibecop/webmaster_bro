@@ -3,6 +3,11 @@
 Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+# Ошибки сервера: общая заглушка «сайт временно недоступен» (public/50x.html)
+ErrorDocument 500 /50x.html
+ErrorDocument 502 /50x.html
+ErrorDocument 503 /50x.html
+ErrorDocument 504 /50x.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On

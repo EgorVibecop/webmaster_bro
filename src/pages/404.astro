@@ -1,14 +1,35 @@
 ---
+// Страница 404: тот же байкальский лед, что на главной, и понятные пути дальше (главная, заказать, услуги, контакты).
+// Хостинг отдает ее как /404.html для любого несуществующего адреса, поэтому все ссылки и картинки здесь абсолютные.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { services } from '../data/services.js';
 ---
 <BaseLayout
   title="Страница не найдена – Baikal Research"
   description="Такой страницы нет. Вернитесь на главную страницу Baikal Research."
   noindex={true}
 >
-  <main class="legal">
-    <a class="legal-back" href="/">← На главную</a>
-    <h1>Страница не найдена</h1>
-    <p>Возможно, адрес набран с ошибкой или страница переехала. Вернитесь на главную: там все услуги и форма для связи.</p>
+  <SiteHeader contactHref="/kontakty/" />
+  <main class="err">
+    <div class="err-bg" aria-hidden="true"></div>
+    <div class="err-in">
+      <div class="err-code" aria-hidden="true">404</div>
+      <h1>Страница не найдена</h1>
+      <p class="err-lead">Возможно, адрес набран с ошибкой или страница переехала. Вернитесь на главную или выберите нужный раздел.</p>
+      <div class="err-actions">
+        <a class="btn btn-on-dark" href="/">На главную</a>
+        <a class="btn btn-line" href="/zakazat-marketingovoe-issledovanie/">Заказать исследование</a>
+      </div>
+      <nav class="err-links" aria-label="Услуги">
+        {services.map((s) => <a href={`/uslugi/${s.slug}/`}>{s.title}</a>)}
+      </nav>
+      <div class="err-contacts">
+        <a href="tel:+79774437588">+7 977 443-75-88</a>
+        <a href="mailto:info@baikalresearch.ru">info@baikalresearch.ru</a>
+      </div>
+    </div>
   </main>
+  <SiteFooter />
 </BaseLayout>

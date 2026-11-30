@@ -459,3 +459,23 @@
   .lp-marquee-group[aria-hidden="true"], .lp-marquee-group li.dup { display: none; }
   .lp-marquee-group { flex-wrap: wrap; justify-content: center; gap: 18px 0; padding: 0 var(--gutter); }
 }
+
+/* Страница 404: байкальский лед на весь экран */
+.err { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: max(520px, calc(100svh - 76px)); color: #FFFFFF; background: var(--night-deep); }
+.err-bg { position: absolute; inset: 0; z-index: -2; background: var(--night-deep) url("/hero/ice-err-v1.webp") 50% 50% / cover no-repeat; }
+.err::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(100deg, rgba(3, 9, 15, 0.78) 0%, rgba(3, 9, 15, 0.5) 45%, rgba(3, 9, 15, 0.15) 100%),
+  linear-gradient(0deg, rgba(3, 9, 15, 0.6) 0%, rgba(3, 9, 15, 0) 40%); }
+.err-in { width: 100%; max-width: 1100px; padding: 72px var(--gutter) 80px; }
+.err-code { font-family: var(--font-display); font-weight: 700; font-size: clamp(96px, 22vw, 260px); line-height: .9; letter-spacing: -0.04em; background: linear-gradient(180deg, #FFFFFF 15%, rgba(255, 255, 255, 0.08) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.err h1 { margin: 8px 0 14px; font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.15; letter-spacing: -0.02em; text-shadow: 0 2px 30px rgba(3, 9, 15, 0.7); }
+.err-lead { max-width: 560px; font-size: var(--fs-body); line-height: 1.55; color: var(--on-night); }
+.err-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn-line { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.55); }
+.btn-line:hover { background: rgba(255, 255, 255, 0.12); border-color: #FFFFFF; color: #FFFFFF; }
+.err-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; max-width: 760px; }
+.err-links a { padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; font-size: var(--fs-small); color: var(--on-night); background: rgba(3, 9, 15, 0.35); }
+.err-links a:hover { border-color: rgba(255, 255, 255, 0.6); color: #FFFFFF; }
+.err-contacts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 32px; font-size: var(--fs-small); }
+.err-contacts a { color: var(--on-night-soft); }
+.err-contacts a:hover { color: #FFFFFF; }

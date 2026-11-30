@@ -25,6 +25,7 @@ c=$(H -o /dev/null -w "%{http_code} %{redirect_url}" "http://$IP/"); case "$c" i
 c=$(HOSTH="www.$DOMAIN" H -o /dev/null -w "%{http_code} %{redirect_url}" "https://$IP/"); case "$c" in 301*https://$DOMAIN/*) pass "www -> без www ($c)";; *) fail "www -> без www: $c";; esac
 c=$(H -o /dev/null -w "%{http_code}" "https://$IP/net-takoy-stranicy/"); [ "$c" = "404" ] && pass "несуществующая страница отдает 404" || fail "404-страница: $c"
 n=$(H "https://$IP/net-takoy-stranicy/" | grep -c "Страница не найдена"); [ "$n" -ge 1 ] && pass "на 404 показывается наша страница" || fail "на 404 нет нашей страницы"
+n=$(H "https://$IP/50x.html" | grep -c "временно недоступен"); [ "$n" -ge 1 ] && pass "заглушка для ошибок сервера (50x.html) на месте" || fail "50x.html не загружена"
 
 echo "== Файлы и заголовки"
 for f in robots.txt llms.txt sitemap-index.xml favicon.svg hero/day-d-v3.avif hero/day-d-v3.webp og-image-v2.jpg files/gaid-glubinnogo-intervyu-shablon.docx; do c=$(H -o /dev/null -w "%{http_code}" "https://$IP/$f"); [ "$c" = "200" ] && pass "/$f" || fail "/$f -> $c"; done
